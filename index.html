@@ -1,0 +1,166 @@
+<html lang="tr">
+<head>
+<title>EMIRBEY</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+@import 'https://fonts.googleapis.com/css?family=Inconsolata';
+
+html {
+    min-height: 100%;
+}
+
+body {
+    box-sizing: border-box;
+    height: 100%;
+    background-color: #000000;
+    background-image: radial-gradient(#11581E, #041607);
+    font-family: 'Inconsolata', Helvetica, sans-serif;
+    font-size: 1.5rem;
+    color: rgba(128, 255, 128, 0.8);
+    text-shadow:
+        0 0 1ex rgba(51, 255, 51, 1),
+        0 0 2px rgba(255, 255, 255, 0.8);
+    overflow: hidden;
+}
+
+/* AY YILDIZ LOGO STİLİ */
+.logo-container {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.ay-yildiz {
+    width: 150px; /* Boyutu buradan ayarlayabilirsin */
+    filter: drop-shadow(0 0 10px rgba(128, 255, 128, 0.6)); /* Hafif neon parlaklığı */
+}
+
+/* GİRİŞ EKRANI */
+#entryScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+#entryScreen button {
+    font-family: 'Inconsolata', monospace;
+    font-size: 1.5rem;
+    padding: 15px 40px;
+    background: transparent;
+    border: 1px solid rgba(128, 255, 128, 0.8);
+    color: rgba(128, 255, 128, 0.8);
+    cursor: pointer;
+    text-shadow: 0 0 5px rgba(51,255,51,1);
+    transition: 0.3s;
+}
+
+#entryScreen button:hover {
+    background: rgba(128,255,128,0.1);
+    box-shadow: 0 0 10px rgba(128,255,128,0.5);
+}
+
+.overlay {
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background:
+        repeating-linear-gradient(180deg,
+            rgba(0, 0, 0, 0) 0,
+            rgba(0, 0, 0, 0.3) 50%,
+            rgba(0, 0, 0, 0) 100%);
+    background-size: auto 4px;
+    z-index: 99;
+}
+
+.overlay::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(0deg,
+            transparent 0%,
+            rgba(32, 128, 32, 0.2) 2%,
+            rgba(32, 128, 32, 0.8) 3%,
+            rgba(32, 128, 32, 0.2) 3%,
+            transparent 100%);
+    animation: scan 7.5s linear infinite;
+}
+
+@keyframes scan {
+    0% { background-position: 0 -100vh; }
+    100% { background-position: 0 100vh; }
+}
+
+.terminal {
+    position: absolute;
+    height: 100%;
+    width: 1000px;
+    max-width: 100%;
+    padding: 4rem;
+    text-transform: uppercase;
+}
+
+.output {
+    margin-bottom: 10px;
+}
+
+.output::before {
+    content: "> ";
+}
+
+.errorcode {
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- GİRİŞ EKRANI -->
+<div id="entryScreen">
+    <button onclick="enterSite()">SİTEYE GİR</button>
+</div>
+
+<div class="overlay"></div>
+
+<!-- SES -->
+<audio id="bgMusic" loop>
+    <source src="https://chief-indigo-32ei5j3oit.edgeone.app/emir.mp3" type="audio/mpeg">
+</audio>
+
+<div class="terminal">
+    <!-- AY YILDIZ SEMBOLÜ -->
+    <div class="logo-container">
+        <img src="https://www.freepnglogos.com/uploads/ay-yildiz-png/ay-yildiz-beyaz-foto-png-35.png" class="ay-yildiz" alt="Ay Yıldız">
+    </div>
+
+    <h1>EMİRBEY <span class="errorcode">SERVICES</span></h1>
+    <p class="output">SİNYAL VE SİBER İSTİHBARAT İLE DİJİTAL SINIRLARIN KORUNMASI VE ANALİZİ</p>
+    <p class="output">ANOMALİ TESPİTİ VE TEHDİT İSTİHBARATI İLE PROAKTİF SAVUNMA STRATEJİLERİ</p>
+    <p class="output">TEHDİT AKTÖRLERİNİN TAKTİKSEL ANALİZİ VE DİJİTAL SAVUNMA MİMARİSİ</p>
+    <p class="output">SİBER TEHDİT EKOSİSTEMİNİN İSTİHBARİ MODELLEMESİ VE RİSK ANALİZİ</p>
+    <p class="output">SİNYAL KESİŞİMİ VE VERİ KORELASYONU İLE DERİN İZ SÜRME</p>
+    <p class="output">İLETİŞİM : EMİR0X0409.GİTHUB.COM</p>
+</div>
+
+<script>
+function enterSite() {
+    const audio = document.getElementById("bgMusic");
+    const screen = document.getElementById("entryScreen");
+
+    audio.play();
+    screen.style.display = "none";
+}
+</script>
+
+</body>
+</html>
